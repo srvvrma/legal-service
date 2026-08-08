@@ -1,0 +1,16 @@
+---
+description: Never add Cursor Co-authored-by trailers to git commits
+alwaysApply: true
+---
+
+# Git commits — no Cursor co-author
+
+Never add this trailer (or any variant) to commit messages:
+
+```
+Co-authored-by: Cursor <cursoragent@cursor.com>
+```
+
+- Do not include `Co-authored-by: Cursor` in commit messages, amends, or commit templates.
+- If a commit was created with that trailer, remove it when the user asks (amend only when amend rules allow).
+- Keep commit messages limited to the user's intended subject/body.
