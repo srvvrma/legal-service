@@ -6,7 +6,7 @@ import {
   ScrollRestoration,
   isRouteErrorResponse,
 } from "react-router";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import type { Route } from "./+types/root";
 import stylesheet from "./app.css?url";
@@ -35,8 +35,6 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const [globalConsultationModalOpen, setGlobalConsultationModalOpen] = useState(false);
-
   return (
     <html lang="en" className="h-full scroll-smooth">
       <head>
@@ -45,15 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="flex flex-col min-h-full bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-        <SavedLawyersProvider>
-          <Navbar onRequestConsultation={() => setGlobalConsultationModalOpen(true)} />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <ConsultationModal
-            isOpen={globalConsultationModalOpen}
-            onClose={() => setGlobalConsultationModalOpen(false)}
-          />
-        </SavedLawyersProvider>
+        {children}
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -62,7 +52,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  const [globalConsultationModalOpen, setGlobalConsultationModalOpen] = useState(false);
+
+  return (
+    <SavedLawyersProvider>
+      <Navbar onRequestConsultation={() => setGlobalConsultationModalOpen(true)} />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+      <ConsultationModal
+        isOpen={globalConsultationModalOpen}
+        onClose={() => setGlobalConsultationModalOpen(false)}
+      />
+    </SavedLawyersProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
